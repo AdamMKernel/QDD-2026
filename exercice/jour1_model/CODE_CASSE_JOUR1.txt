@@ -1,0 +1,46 @@
+// ============================================================================
+// EXERCICE JOUR 1 - CODE CASSE A REPARER (MODÈLE : 3 CLASSES MELANGEES)
+// Attention : ce code viole MVC, l'encapsulation et le principe SRP !
+// Objectif : Extraire 3 fichiers .java propres dans com.iut.cards.model
+// ============================================================================
+
+import java.util.ArrayList;
+
+// 1) Tout est melange dans une seule classe sans package
+public class ToutEnUn {
+
+    // --- PARTIE CARTE ---
+    // Erreur 1 : attributs publics et non-immuables !
+    public Rank rang;
+    public Suit couleur;
+    public boolean visible;
+
+    // Erreur 2 : le modele fait de l'affichage console (Violation MVC !)
+    public void retournerEtAfficher() {
+        visible = !visible;
+        System.out.println("La carte est maintenant : " + rang + " de " + couleur);
+    }
+
+    // --- PARTIE JOUEUR + MAIN MELANGEES ---
+    // Erreur 3 : le joueur gere directement la liste de cartes au lieu d'avoir une classe Hand (Violation SRP !)
+    public String nomJoueur;
+    public ArrayList<ToutEnUn> cartesEnMain = new ArrayList<>();
+
+    public void creerJoueur(String nom) {
+        this.nomJoueur = nom;
+    }
+
+    public void donnerCarteAuJoueur(ToutEnUn carte) {
+        cartesEnMain.add(carte);
+    }
+
+    public void retirerCarteDuJoueur(ToutEnUn carte) {
+        cartesEnMain.remove(carte);
+    }
+
+    public void afficherMainDansConsole() {
+        for (ToutEnUn c : cartesEnMain) {
+            System.out.println(nomJoueur + " possede : " + c.rang);
+        }
+    }
+}
