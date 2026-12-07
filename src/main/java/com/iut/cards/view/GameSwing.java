@@ -22,6 +22,7 @@ public class GameSwing implements GameViewable {
     JButton btnAddPlayer;
     JButton btnDealCards;
     JButton btnFindWinner;
+    JButton btnAddGameView;
     JTextArea textArea;
     static char nextPlayerName = 'A';
 
@@ -36,6 +37,7 @@ public class GameSwing implements GameViewable {
         addAddPlayerButton(contentPane);
         addDealCardsButton(contentPane);
         addFindWinnerButton(contentPane);
+        addAddGameViewButton(contentPane);
         addControllerCommandTracker(contentPane);
 
         frame.setVisible(true);
@@ -66,10 +68,27 @@ public class GameSwing implements GameViewable {
     private void addFindWinnerButton(Container contentPane) {
         btnFindWinner = new JButton("Find Winner");
         addCenteredComponent(btnFindWinner, contentPane);
+        addFindWinnerButtonListeners();
+    }
+
+    private void addFindWinnerButtonListeners() {
         btnFindWinner.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 textArea.append("Show your cards:\n");
                 controller.flipCards();
+            }
+        });
+    }
+
+    private void addAddGameViewButton(Container contentPane) {
+        btnAddGameView = new JButton("Add View");
+        addCenteredComponent(btnAddGameView, contentPane);
+        btnAddGameView.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                GameSwing newView = new GameSwing();
+                newView.createAndShowGUI();
+                controller.addView(newView);
             }
         });
     }

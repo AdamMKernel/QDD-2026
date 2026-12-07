@@ -7,41 +7,35 @@ import com.iut.cards.model.Deck;
 import com.iut.cards.model.Player;
 import com.iut.cards.strategy.GameEvaluator;
 import com.iut.cards.view.GameViewable;
+import com.iut.cards.view.GameViewables;
 
 public class GameController {
 
-    GameViewable _gameViewable;
-    GameState gameState;
-    Deck deck;
-    ArrayList<Player> players;
+    private final GameViewables gameViewables;
+    private GameState gameState;
+    private final Deck deck;
+    private final ArrayList<Player> players;
     private Player winner;
-    GameEvaluator _gameEvaluator;
+    private final GameEvaluator _gameEvaluator;
 
     public GameController(Game game, GameViewable _gameViewable) {
-        this.deck = game.getDeck();
-        this._gameViewable = _gameViewable;
-        _gameViewable.setController(this);
-        gameState = GameState.AddingPlayer;
-        players = new ArrayList<>();
-        this._gameEvaluator = game.getGe();
+        this(game.getDeck(), _gameViewable, game.getGe());
     }
 
     public GameController(Deck deck, GameViewable _gameViewable, GameEvaluator _gameEvaluator) {
         this.deck = deck;
-        this._gameViewable = _gameViewable;
-        _gameViewable.setController(this);
-        gameState = GameState.AddingPlayer;
-        players = new ArrayList<>();
+        this.gameViewables = new GameViewables();
+        this.gameState = GameState.AddingPlayer;
+        this.players = new ArrayList<>();
         this._gameEvaluator = _gameEvaluator;
+        this.addView(_gameViewable);
     }
 
-    public void run() {
-        while (true) {
-            switch (gameState) {
-                case AddingPlayer -> _gameViewable.promptForPlayerName();
-                case CardsDealt -> _gameViewable.promptForFlip();
-                case WinnerRevealed -> _gameViewable.promptForNewGame();
-            }
+    public void runOneStep() {
+        switch (gameState) {
+            case AddingPlayer -> gameViewables.promptForPlayerName();
+            case CardsDealt -> gameViewables.promptForFlip();
+            case WinnerRevealed -> gameViewables.promptForNewGame();
         }
     }
 
@@ -51,7 +45,8 @@ public class GameController {
                 return;
             }
             players.add(new Player(playerName));
-            _gameViewable.showPlayerName(players.size() - 1, playerName);
+            gameViewables.showPlayerName(players.size() - 1, playerName);
+            runOneStep();
         }
     }
 
@@ -63,12 +58,15 @@ public class GameController {
             deck.shuffle();
             int playerIndex = 0;
             for (Player player : players) {
-                player.addCard(deck.drawCard());
-                _gameViewable.showFaceDownCardForPlayer(playerIndex++, player.getName());
+                Card drawn = deck.drawCard();
+                if (drawn != null) {
+                    player.addCard(drawn);
+                    gameViewables.showFaceDownCardForPlayer(playerIndex++, player.getName());
+                }
             }
             gameState = GameState.CardsDealt;
         }
-        this.run();
+        runOneStep();
     }
 
     public void flipCards() {
@@ -77,9 +75,12 @@ public class GameController {
         }
         int playerIndex = 0;
         for (Player player : players) {
+            if (player.getHand().getCards().isEmpty()) {
+                continue;
+            }
             Card card = player.getHand().getCards().get(0);
             card.reveal();
-            _gameViewable.showCardForPlayer(
+            gameViewables.showCardForPlayer(
                 playerIndex++,
                 player.getName(),
                 card.getRank().toString(),
@@ -87,28 +88,46 @@ public class GameController {
             );
         }
 
-        evaluateWinner();
+        _gameEvaluatorWinner();
         displayWinner();
         rebuildDeck();
         gameState = GameState.WinnerRevealed;
-        this.run();
+        runOneStep();
     }
 
-    void evaluateWinner() {
+    public void _gameEvaluatorWinner() {
         winner = _gameEvaluator.evaluateWinner(players);
     }
 
-    void displayWinner() {
-        _gameViewable.showWinner(winner.getName());
+    public void displayWinner() {
+        if (winner != null) {
+            gameViewables.showWinner(winner.getName());
+        }
     }
 
-    void rebuildDeck() {
+    public void rebuildDeck() {
         for (Player player : players) {
-            Card card = player.getHand().getCards().get(0);
-            player.removeCard(card);
-            card.hide();
-            deck.addCard(card);
+            if (!player.getHand().getCards().isEmpty()) {
+                Card card = player.getHand().getCards().get(0);
+                player.removeCard(card);
+                card.hide();
+                deck.addCard(card);
+            }
         }
+    }
+
+    public void addView(GameViewable newView) {
+        gameViewables.addGameViewable(newView);
+        newView.setController(this);
+        runOneStep();
+    }
+
+    public ArrayList<Player> getPlayers() {
+        return players;
+    }
+
+    public GameState getGameState() {
+        return gameState;
     }
 
     public void nextAction(String nextChoice) {

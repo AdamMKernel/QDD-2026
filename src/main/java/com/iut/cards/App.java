@@ -9,9 +9,9 @@ public class App {
 
     public static void main(String[] args) {
         GameSwing gs = new GameSwing();
+        gs.createAndShowGUI();
         Game game = new HighCardSmallDeck().getGame();
         GameController gc = new GameController(game, gs);
-        gs.createAndShowGUI();
-        gc.run();
+        gc.runOneStep();
     }
 }

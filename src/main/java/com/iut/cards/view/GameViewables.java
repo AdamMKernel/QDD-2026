@@ -1,70 +1,73 @@
 package com.iut.cards.view;
 
 import java.util.ArrayList;
-import java.util.List;
 import com.iut.cards.controller.GameController;
 
 public class GameViewables implements GameViewable {
 
-    private final List<GameViewable> views = new ArrayList<>();
+    public ArrayList<GameViewable> gameViewables;
 
-    public void addViewable(GameViewable view) {
-        views.add(view);
+    public GameViewables() {
+        this.gameViewables = new ArrayList<>();
     }
 
-    @Override
-    public void setController(GameController gc) {
-        for (GameViewable view : views) {
-            view.setController(gc);
-        }
-    }
-
-    @Override
-    public void promptForPlayerName() {
-        for (GameViewable view : views) {
-            view.promptForPlayerName();
-        }
-    }
-
-    @Override
-    public void showPlayerName(int playerIndex, String name) {
-        for (GameViewable view : views) {
-            view.showPlayerName(playerIndex, name);
-        }
-    }
-
-    @Override
-    public void showFaceDownCardForPlayer(int playerIndex, String name) {
-        for (GameViewable view : views) {
-            view.showFaceDownCardForPlayer(playerIndex, name);
-        }
+    public void addGameViewable(GameViewable gv) {
+        gameViewables.add(gv);
     }
 
     @Override
     public void promptForFlip() {
-        for (GameViewable view : views) {
-            view.promptForFlip();
-        }
-    }
-
-    @Override
-    public void showCardForPlayer(int playerIndex, String name, String rank, String suit) {
-        for (GameViewable view : views) {
-            view.showCardForPlayer(playerIndex, name, rank, suit);
-        }
-    }
-
-    @Override
-    public void showWinner(String winnerName) {
-        for (GameViewable view : views) {
-            view.showWinner(winnerName);
+        for (GameViewable gv : gameViewables) {
+            gv.promptForFlip();
         }
     }
 
     @Override
     public void promptForNewGame() {
-        for (GameViewable view : views) {
-            view.promptForNewGame();
+        for (GameViewable gv : gameViewables) {
+            gv.promptForNewGame();
+        }
+    }
+
+    @Override
+    public void promptForPlayerName() {
+        for (GameViewable gv : gameViewables) {
+            gv.promptForPlayerName();
+        }
+    }
+
+    @Override
+    public void setController(GameController gc) {
+        for (GameViewable gv : gameViewables) {
+            gv.setController(gc);
+        }
+    }
+
+    @Override
+    public void showCardForPlayer(int index, String name, String rank, String suit) {
+        for (GameViewable gv : gameViewables) {
+            gv.showCardForPlayer(index, name, rank, suit);
+        }
+    }
+
+    @Override
+    public void showFaceDownCardForPlayer(int index, String name) {
+        for (GameViewable gv : gameViewables) {
+            gv.showFaceDownCardForPlayer(index, name);
+        }
+    }
+
+    @Override
+    public void showPlayerName(int index, String name) {
+        for (GameViewable gv : gameViewables) {
+            gv.showPlayerName(index, name);
+        }
+    }
+
+    @Override
+    public void showWinner(String name) {
+        for (GameViewable gv : gameViewables) {
+            gv.showWinner(name);
         }
     }
 }
