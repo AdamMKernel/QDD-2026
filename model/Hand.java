@@ -3,28 +3,21 @@ package com.iut.cards.model;
 import java.util.ArrayList;
 
 public class Hand {
-    private final ArrayList<PlayingCard> cards;
+    private final ArrayList<PlayingCard> cards = new ArrayList<>();
 
-    public Hand() {
-        cards = new ArrayList<>();
+    public void addPlayingCard(PlayingCard card) {
+        cards.add(card);
     }
 
-    public void addCard(PlayingCard PlayingCard) {
-        cards.add(PlayingCard);
+    public ArrayList<PlayingCard> getHand() {
+        return cards;
     }
 
     public PlayingCard removeCard() {
-        if (cards.isEmpty()) {
-            return null;
-        }
         return cards.remove(0);
     }
 
-    public PlayingCard getCard(int index) {
-        return cards.get(index);
-    }
-
-    public ArrayList<PlayingCard> getCards() {
-        return cards;
+    public PlayingCard getCard(int i) {
+        return cards.get(i);
     }
 }

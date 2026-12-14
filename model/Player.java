@@ -1,8 +1,10 @@
 package com.iut.cards.model;
 
+import java.util.ArrayList;
+
 public class Player {
-    private final String name;
-    private final Hand hand;
+    String name;
+    Hand hand;
 
     public Player(String name) {
         this.name = name;
@@ -13,12 +15,16 @@ public class Player {
         return name;
     }
 
-    public Hand getHand() {
-        return hand;
+    public void setname(String name) {
+        this.name = name;
     }
 
-    public void addCard(PlayingCard PlayingCard) {
-        hand.addCard(PlayingCard);
+    public ArrayList<PlayingCard> getHand() {
+        return hand.getHand();
+    }
+
+    public void addCard(PlayingCard card) {
+        hand.addPlayingCard(card);
     }
 
     public PlayingCard removeCard() {

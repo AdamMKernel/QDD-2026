@@ -3,12 +3,12 @@ package com.iut.cards.model;
 public class PlayingCard {
     private final Rank rank;
     private final Suit suit;
-    private boolean faceUp;
+    private boolean faceup;
 
     public PlayingCard(Rank rank, Suit suit) {
-        this.rank = rank;
         this.suit = suit;
-        this.faceUp = false;
+        this.rank = rank;
+        this.faceup = false;
     }
 
     public Rank getRank() {
@@ -19,16 +19,17 @@ public class PlayingCard {
         return suit;
     }
 
-    public boolean isFaceUp() {
-        return faceUp;
+    public boolean isFaceup() {
+        return faceup;
     }
 
-    public void flip() {
-        faceUp = !faceUp;
+    public boolean flip() {
+        faceup = !faceup;
+        return faceup;
     }
 
-    public void setFaceUp(boolean faceUp) {
-        this.faceUp = faceUp;
+    public void setFaceUp(boolean faceup) {
+        this.faceup = faceup;
     }
 
     @Override
